@@ -1,0 +1,246 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdSpend Saver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 7.5h4v9H4z" fill="#4F46E5" opacity=".35"/><path d="M10 4.5h4v12h-4z" fill="#4F46E5" opacity=".65"/><path d="M16 9h4v7.5h-4z" fill="#4F46E5"/><path d="M3 19.5h18" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="brand-name">AdSpend Saver</p>
+          <p class="brand-tag">Spend where intent is real</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="nav-link active" href="/">Optimizer</a>
+        <a class="nav-link" href="/performance">Model performance</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Marketing budget optimization</p>
+          <h1>Stop paying for visitors who won't buy.</h1>
+          <p class="hero-lead">Upload visitor session data, set your budget, and the model ranks who is most likely to purchase so your spend follows intent instead of guesswork.</p>
+        </div>
+        <div class="hero-aside">
+          <div class="hero-note">
+            <span class="note-label">How it works</span>
+            <ol class="note-steps">
+              <li><span class="step-num">1</span><span>Upload a CSV of visitor sessions.</span></li>
+              <li><span class="step-num">2</span><span>Set cost per visitor and total budget.</span></li>
+              <li><span class="step-num">3</span><span>Target the highest-probability visitors first.</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="input-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="input-heading">Run an analysis</h2>
+            <p class="panel-sub">Uses the same feature columns as the training dataset. The <code>Revenue</code> column is optional and never used as input.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="sampleBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Try sample data
+          </button>
+        </div>
+
+        <form id="predictForm" class="form-grid" novalidate>
+          <div class="field field-file">
+            <label class="field-label" for="csvFile">Visitor data (CSV)</label>
+            <div class="file-drop" id="fileDrop">
+              <input type="file" id="csvFile" name="file" accept=".csv" class="file-input">
+              <div class="file-drop-inner">
+                <div class="file-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 18v1a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="file-main"><span class="file-link">Choose a file</span> or drop it here</p>
+                  <p class="file-meta" id="fileMeta">CSV with session feature columns</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="costPerVisitor">Cost per visitor</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="costPerVisitor" name="cost_per_visitor" min="0" step="0.01" value="1.50" required>
+            </div>
+            <p class="field-hint">Average ad spend to reach one visitor.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="totalBudget">Total ad budget</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input type="number" id="totalBudget" name="total_budget" min="0" step="0.01" value="500" required>
+            </div>
+            <p class="field-hint">Maximum amount available for this batch.</p>
+          </div>
+
+          <div class="field field-action">
+            <label class="field-label field-label-spacer" aria-hidden="true">Action</label>
+            <button type="submit" class="btn btn-primary" id="runBtn">
+              <span class="btn-text">Analyze visitors</span>
+            </button>
+            <p class="field-hint" id="formStatus">Ready.</p>
+          </div>
+        </form>
+        <div id="errorBox" class="error-box" role="alert" aria-live="polite"></div>
+      </section>
+
+      <section class="summary-section" aria-labelledby="summary-heading">
+        <div class="section-head">
+          <h2 id="summary-heading">Budget outcome</h2>
+          <p class="section-sub" id="summarySub">Run an analysis to see how the budget is allocated.</p>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-card">
+            <p class="stat-label">Visitors analyzed</p>
+            <p class="stat-value" id="statVisitors">—</p>
+            <p class="stat-detail" id="statVisitorsDetail">No data loaded</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">High intent</p>
+            <p class="stat-value" id="statHigh">—</p>
+            <p class="stat-detail" id="statHighDetail">Probability 50% or above</p>
+          </div>
+          <div class="stat-card stat-card-accent">
+            <p class="stat-label">Budget spent</p>
+            <p class="stat-value" id="statSpent">—</p>
+            <p class="stat-detail" id="statSpentDetail">On highest-probability visitors</p>
+          </div>
+          <div class="stat-card stat-card-good">
+            <p class="stat-label">Budget saved</p>
+            <p class="stat-value" id="statSaved">—</p>
+            <p class="stat-detail" id="statSavedDetail">Kept from low-intent reach</p>
+          </div>
+        </div>
+
+        <div class="outcome-bar-wrap">
+          <div class="outcome-bar-header">
+            <span class="outcome-bar-title">Budget allocation</span>
+            <span class="outcome-bar-legend">
+              <span class="legend-item"><span class="dot dot-spent"></span>Spent on top visitors</span>
+              <span class="legend-item"><span class="dot dot-saved"></span>Saved</span>
+            </span>
+          </div>
+          <div class="outcome-bar" aria-hidden="true">
+            <div class="outcome-fill outcome-fill-spent" id="barSpent" style="width:0%"></div>
+            <div class="outcome-fill outcome-fill-saved" id="barSaved" style="width:0%"></div>
+          </div>
+          <div class="outcome-bar-meta">
+            <span id="barSpentLabel">$0 spent</span>
+            <span id="barSavedLabel">$0 saved</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="chart-heading">
+        <div class="panel-head panel-head-row">
+          <div>
+            <h2 id="chart-heading">Intent distribution</h2>
+            <p class="panel-sub">How the uploaded visitors break down by purchase likelihood.</p>
+          </div>
+          <div class="chart-legend-inline">
+            <span class="legend-item"><span class="dot dot-high"></span>High</span>
+            <span class="legend-item"><span class="dot dot-medium"></span>Medium</span>
+            <span class="legend-item"><span class="dot dot-low"></span>Low</span>
+          </div>
+        </div>
+        <div class="chart-area" id="chartArea">
+          <div class="chart-empty" id="chartEmpty">
+            <p>No results yet. Run an analysis to see the distribution.</p>
+          </div>
+          <div class="chart-bars" id="chartBars" aria-hidden="true">
+            <div class="chart-col">
+              <div class="chart-value" id="chartValHigh">0</div>
+              <div class="chart-bar-track"><div class="chart-bar bar-high" id="barHigh" style="height:4px"></div></div>
+              <div class="chart-label">High</div>
+              <div class="chart-range">≥ 50%</div>
+            </div>
+            <div class="chart-col">
+              <div class="chart-value" id="chartValMed">0</div>
+              <div class="chart-bar-track"><div class="chart-bar bar-medium" id="barMed" style="height:4px"></div></div>
+              <div class="chart-label">Medium</div>
+              <div class="chart-range">20–50%</div>
+            </div>
+            <div class="chart-col">
+              <div class="chart-value" id="chartValLow">0</div>
+              <div class="chart-bar-track"><div class="chart-bar bar-low" id="barLow" style="height:4px"></div></div>
+              <div class="chart-label">Low</div>
+              <div class="chart-range">&lt; 20%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="panel-head panel-head-row">
+          <div>
+            <h2 id="results-heading">Visitor results</h2>
+            <p class="panel-sub">Sorted by purchase probability. Targeted rows are the ones the budget covers first.</p>
+          </div>
+          <div class="table-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="downloadBtn" disabled>Download results CSV</button>
+          </div>
+        </div>
+
+        <div class="table-controls">
+          <div class="filter-group">
+            <span class="filter-label">Show</span>
+            <div class="segmented" role="group" aria-label="Filter by intent">
+              <button type="button" class="seg-btn active" data-filter="all">All</button>
+              <button type="button" class="seg-btn" data-filter="High">High</button>
+              <button type="button" class="seg-btn" data-filter="Medium">Medium</button>
+              <button type="button" class="seg-btn" data-filter="Low">Low</button>
+              <button type="button" class="seg-btn" data-filter="targeted">Targeted only</button>
+            </div>
+          </div>
+          <div class="table-count" id="tableCount">0 visitors</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="index">Row <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th class="sortable sorted-desc" data-sort="probability">Purchase probability <span class="sort-indicator" aria-hidden="true">↓</span></th>
+                <th class="sortable" data-sort="intent">Intent <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th class="sortable" data-sort="targeted">Targeted <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th class="sortable" data-sort="PageValues">Page value <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th class="sortable" data-sort="ProductRelated">Product pages <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th class="sortable" data-sort="Month">Month <span class="sort-indicator" aria-hidden="true"></span></th>
+                <th class="sortable" data-sort="VisitorType">Visitor type <span class="sort-indicator" aria-hidden="true"></span></th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr class="empty-row"><td colspan="8">No results yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>AdSpend Saver uses a Gradient Boosting model trained on online shopper session data. Predictions are probabilities, not guarantees.</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model performance · AdSpend Saver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 7.5h4v9H4z" fill="#4F46E5" opacity=".35"/><path d="M10 4.5h4v12h-4z" fill="#4F46E5" opacity=".65"/><path d="M16 9h4v7.5h-4z" fill="#4F46E5"/><path d="M3 19.5h18" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="brand-name">AdSpend Saver</p>
+          <p class="brand-tag">Spend where intent is real</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a class="nav-link" href="/">Optimizer</a>
+        <a class="nav-link active" href="/performance">Model performance</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero hero-compact">
+        <div class="hero-copy">
+          <p class="eyebrow">Model evaluation</p>
+          <h1>How the model was trained and measured.</h1>
+          <p class="hero-lead">These metrics and charts are produced by <code>train.py</code> on a held-out test split (same split and random state as training). No numbers are invented on this page.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Training summary</h2>
+            <p class="panel-sub">Loaded from <code>charts/metrics.json</code> generated during training.</p>
+          </div>
+        </div>
+        <div class="metrics-kpis" id="metricsKpis">
+          <div class="kpi"><p class="kpi-label">Best model</p><p class="kpi-value" id="mBest">—</p></div>
+          <div class="kpi"><p class="kpi-label">Test accuracy (tuned)</p><p class="kpi-value" id="mAcc">—</p></div>
+          <div class="kpi"><p class="kpi-label">Test recall (tuned)</p><p class="kpi-value" id="mRecall">—</p></div>
+          <div class="kpi"><p class="kpi-label">Test F1 (tuned)</p><p class="kpi-value" id="mF1">—</p></div>
+          <div class="kpi"><p class="kpi-label">Baseline accuracy</p><p class="kpi-value" id="mBase">—</p></div>
+          <div class="kpi"><p class="kpi-label">Test / train size</p><p class="kpi-value" id="mSplit">—</p></div>
+        </div>
+
+        <div class="metrics-block">
+          <h3 class="block-title">Model comparison (test set)</h3>
+          <div class="table-wrap">
+            <table class="results-table metrics-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>CV ROC-AUC</th>
+                  <th>Accuracy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                  <th>ROC-AUC</th>
+                </tr>
+              </thead>
+              <tbody id="modelTableBody">
+                <tr class="empty-row"><td colspan="7">Loading metrics…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="metrics-two-col">
+          <div class="metrics-block">
+            <h3 class="block-title">Tuned parameters (best model)</h3>
+            <div id="tunedParams" class="param-list muted">Loading…</div>
+          </div>
+          <div class="metrics-block">
+            <h3 class="block-title">Confusion matrix (test set)</h3>
+            <div id="confusionWrap" class="confusion-wrap muted">Loading…</div>
+          </div>
+        </div>
+
+        <div class="metrics-block">
+          <h3 class="block-title">Budget simulation (from train.py)</h3>
+          <p class="panel-sub" style="margin-bottom:12px;">Targeting top visitors by predicted probability, with equal ad cost per visitor.</p>
+          <div class="table-wrap">
+            <table class="results-table metrics-table" style="max-width:720px;">
+              <thead>
+                <tr><th>Top share targeted</th><th>Buyers reached</th><th>Budget saved</th></tr>
+              </thead>
+              <tbody id="budgetSimBody">
+                <tr class="empty-row"><td colspan="3">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Evaluation charts</h2>
+            <p class="panel-sub">PNG charts saved by <code>train.py</code> in the <code>charts/</code> folder.</p>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <figure class="chart-card">
+            <img src="/charts/1_class_balance.png" alt="Bar chart showing class distribution of purchase vs no purchase" loading="lazy">
+            <figcaption><span class="fig-num">1</span><span>Class distribution</span></figcaption>
+          </figure>
+          <figure class="chart-card">
+            <img src="/charts/2_month_rate.png" alt="Bar chart showing purchase rate by month" loading="lazy">
+            <figcaption><span class="fig-num">2</span><span>Purchase rate by month</span></figcaption>
+          </figure>
+          <figure class="chart-card chart-card-wide">
+            <img src="/charts/3_heatmap.png" alt="Correlation heatmap of numeric features" loading="lazy">
+            <figcaption><span class="fig-num">3</span><span>Correlation heatmap</span></figcaption>
+          </figure>
+          <figure class="chart-card">
+            <img src="/charts/4_confusion_matrix.png" alt="Confusion matrix for the best model" loading="lazy">
+            <figcaption><span class="fig-num">4</span><span>Confusion matrix (best model)</span></figcaption>
+          </figure>
+          <figure class="chart-card">
+            <img src="/charts/5_roc.png" alt="ROC curves comparing models" loading="lazy">
+            <figcaption><span class="fig-num">5</span><span>ROC curves</span></figcaption>
+          </figure>
+          <figure class="chart-card chart-card-wide">
+            <img src="/charts/6_feature_importance.png" alt="Horizontal bar chart of top 10 features by permutation importance" loading="lazy">
+            <figcaption><span class="fig-num">6</span><span>Top 10 features (permutation importance)</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Metrics shown are the values printed/saved by <code>train.py</code>. For reproducibility, retrain with the same dataset and random state.</p>
+    </footer>
+  </div>
+  <script src="/static/performance.js"></script>
+</body>
+</html>

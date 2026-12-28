@@ -1,0 +1,69 @@
+{
+  "baseline_accuracy": 0.8435067595247849,
+  "models": {
+    "Logistic Regression": {
+      "cv_auc": 0.8899310613969218,
+      "accuracy": 0.8881605899221631,
+      "precision": 0.7632850241545893,
+      "recall": 0.41361256544502617,
+      "f1": 0.5365025466893039,
+      "auc": 0.9009291350195414
+    },
+    "Random Forest": {
+      "cv_auc": 0.9236619213272432,
+      "accuracy": 0.9033183121671446,
+      "precision": 0.7664233576642335,
+      "recall": 0.5497382198952879,
+      "f1": 0.6402439024390244,
+      "auc": 0.9242134518611942
+    },
+    "Gradient Boosting": {
+      "cv_auc": 0.9304770345282443,
+      "accuracy": 0.902498975829578,
+      "precision": 0.7105263157894737,
+      "recall": 0.6361256544502618,
+      "f1": 0.6712707182320442,
+      "auc": 0.936107346371059
+    }
+  },
+  "best_model": "Gradient Boosting",
+  "tuned": {
+    "best_params": {
+      "model__learning_rate": 0.05,
+      "model__max_depth": 3,
+      "model__n_estimators": 100
+    },
+    "accuracy": 0.9049569848422777,
+    "recall": 0.6361256544502618,
+    "f1": 0.6768802228412256
+  },
+  "confusion_matrix": [
+    [
+      1966,
+      93
+    ],
+    [
+      139,
+      243
+    ]
+  ],
+  "budget_simulation": [
+    {
+      "share": 0.2,
+      "buyers_reached": 0.7774869109947644,
+      "budget_saved": 0.8
+    },
+    {
+      "share": 0.3,
+      "buyers_reached": 0.9031413612565445,
+      "budget_saved": 0.7
+    },
+    {
+      "share": 0.5,
+      "buyers_reached": 0.9869109947643979,
+      "budget_saved": 0.5
+    }
+  ],
+  "test_size": 2441,
+  "train_size": 9764
+}

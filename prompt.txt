@@ -1,0 +1,29 @@
+Build a web app "AdSpend Saver" (Intelligent Marketing Waste Detection
+& Budget Optimization) in this folder.
+
+First read train.py. It trains the model and saves model.joblib.
+
+Backend: FastAPI (app.py)
+- Move add_features() into features.py, import it in train.py, and rerun
+  train.py so model.joblib loads correctly in the app.
+- POST /predict: accept a CSV with the dataset's feature columns (Revenue
+  optional, never used as input). Validate columns and show clear errors.
+- For each visitor return purchase probability and intent:
+  High >= 0.5, Medium 0.2 to 0.5, Low < 0.2.
+- Inputs: cost per visitor and total ad budget. Spend on the highest
+  probability visitors first.
+- Create sample_visitors.csv from the test split only (same split and
+  random_state as train.py).
+
+Frontend: plain HTML, CSS and JavaScript only, served by FastAPI.
+- Design inspired by frontenddesign.md which i have added at root bruh: clean, white, soft shadows,
+  one indigo accent, responsive. Do not copy its logo or branding.
+- Sections: header, CSV upload + budget inputs, summary cards (visitors,
+  high intent, budget spent, budget saved), intent chart, sortable and
+  filterable results table, download results as CSV.
+- A "Model Performance" page showing the 6 PNG charts and the metrics
+  printed by train.py. Do not invent numbers.
+- Add a "Try sample data" button.
+
+Also write README.md with run steps and update requirements.txt.
+Run the app and test upload with sample_visitors.csv before finishing.
